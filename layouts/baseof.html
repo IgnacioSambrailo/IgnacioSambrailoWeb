@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ if .IsPage }}{{ .Title }} · {{ end }}{{ site.Title }}</title>
+  {{- $desc := .Description | default site.Params.description }}
+  <meta name="description" content="{{ $desc }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <meta property="og:title" content="{{ if .IsPage }}{{ .Title }}{{ else }}{{ site.Title }}{{ end }}">
+  <meta property="og:description" content="{{ $desc }}">
+  <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  {{- if .IsPage }}{{ with .Resources.GetMatch "{featured,cover}*" }}
+  <meta property="og:image" content="{{ .Permalink }}">
+  <meta name="twitter:card" content="summary_large_image">{{ end }}{{ end }}
+  <link rel="icon" href="/favicon.ico">
+  <link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="/index.xml">
+  <style>
+    :root { color-scheme: light dark; }
+    body { max-width: 38rem; margin: 0 auto; padding: 3rem 1.25rem; font: 1.125rem/1.65 Georgia, serif; overflow-wrap: break-word; }
+    h1, h2, h3, h4 { line-height: 1.25; }
+    h1 { font-size: 1.75rem; margin: 0 0 1.5rem; }
+    h2 { font-size: 1.35rem; margin-top: 2.5rem; }
+    h3, h4 { font-size: 1.125rem; margin-top: 2rem; }
+    ul.posts { list-style: none; padding: 0; }
+    ul.posts li { margin: .75rem 0; }
+    time { display: block; margin: -1rem 0 1.5rem; opacity: .7; }
+    img { max-width: 100%; height: auto; }
+    figure { margin: 1.5rem 0; }
+    blockquote { margin: 1.5rem 0; padding-left: 1rem; border-left: 2px solid; }
+    pre { overflow-x: auto; }
+    code { font-size: .9em; }
+    footer { margin-top: 3rem; }
+    footer a { margin-right: 1rem; }
+  </style>
+</head>
+<body>
+  {{ block "main" . }}{{ end }}
+  <footer>
+    {{ if not .IsHome }}<a href="/">Inicio</a>{{ end }}
+    {{ if ne .RelPermalink "/about/" }}<a href="/about/">Sobre mí</a>{{ end }}
+    <a href="{{ site.Params.linkedin }}">LinkedIn</a>
+    <a href="mailto:{{ site.Params.email }}">Mail</a>
+  </footer>
+</body>
+</html>

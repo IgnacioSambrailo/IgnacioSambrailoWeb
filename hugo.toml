@@ -1,0 +1,17 @@
+baseURL = "https://www.ignaciosambrailo.com/"
+title = "Ignacio Sambrailo"
+locale = "es"
+defaultContentLanguage = "es"
+enableRobotsTXT = true
+disableKinds = ["taxonomy", "term"]
+
+[params]
+  description = "Publicaciones sobre Software Testing de Ignacio Sambrailo."
+  linkedin = "https://www.linkedin.com/in/ignaciosambrailo/"
+  email = "ignacio13sambrailo@gmail.com"
+
+# Los artículos usan HTML embebido para las imágenes.
+[markup.goldmark.renderer]
+  unsafe = true
+[markup.highlight]
+  codeFences = false

@@ -1,0 +1,7 @@
+{{ define "main" }}
+<main>
+  <h1>{{ .Title }}</h1>
+  {{ if not .Date.IsZero }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format "2 de January de 2006" }}</time>{{ end }}
+  {{ .Content }}
+</main>
+{{ end }}
