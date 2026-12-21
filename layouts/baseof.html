@@ -14,7 +14,6 @@
   {{- if .IsPage }}{{ with .Resources.GetMatch "{featured,cover}*" }}
   <meta property="og:image" content="{{ .Permalink }}">
   <meta name="twitter:card" content="summary_large_image">{{ end }}{{ end }}
-  <link rel="icon" href="/favicon.ico">
   <link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="/index.xml">
   {{- /* Estilo basado en hugo-bearblog, (c) 2020 Jan Raasch, licencia MIT: github.com/janraasch/hugo-bearblog */}}
   <style>
